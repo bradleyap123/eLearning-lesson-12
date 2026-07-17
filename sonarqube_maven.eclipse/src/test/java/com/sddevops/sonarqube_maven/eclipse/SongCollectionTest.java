@@ -12,11 +12,6 @@ import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 import org.mockito.MockedStatic;
 
-import com.sddevops.sonarqube_maven.eclipse.Song;
-import com.sddevops.sonarqube_maven.eclipse.SongCollection;
-
-import static org.mockito.Mockito.*;
-
 class SongCollectionTest {
 
 	private SongCollection sc;
@@ -24,24 +19,14 @@ class SongCollectionTest {
 	private Song s2;
 	private Song s3;
 	private Song s4;
-	private final int SONG_COLLECTION_SIZE = 4;
-	private SongCollection sc_with_size;
-	private SongCollection sc_with_size_1;
+	private final int songCollectionSize = 4;
+	private SongCollection scWithSize1;
 
-class AppTest {
-	/**
-	 * Rigorous Test :-)
-	 */
-	@Test
-	void shouldAnswerWithTrue() {
-		assertTrue(true);
-	}
-}
 	/**
 	 * @throws java.lang.Exception
 	 */
 	@BeforeEach
-	void setUp() throws Exception {
+	void setUp() {
 		sc = new SongCollection();
 		s1 = new Song("001", "good 4 u", "Olivia Rodrigo", 3.59);
 		s2 = new Song("002", "Peaches", "Justin Bieber", 3.18);
@@ -51,19 +36,16 @@ class AppTest {
 		sc.addSong(s2);
 		sc.addSong(s3);
 		sc.addSong(s4);
-		sc_with_size = new SongCollection(5);
-		sc_with_size_1 = new SongCollection(1);
+		scWithSize1 = new SongCollection(1);
 	}
 
 	/**
 	 * @throws java.lang.Exception
 	 */
 	@AfterEach
-	void tearDown() throws Exception {
+	void tearDown() {
 		sc = null;
-		sc_with_size = null;
-		sc_with_size_1 = null;
-
+		scWithSize1 = null;
 	}
 
 	/**
@@ -73,7 +55,7 @@ class AppTest {
 	@Test
 	void testGetSongs() {
 		List<Song> testSc = sc.getSongs();
-		assertEquals(testSc.size(), SONG_COLLECTION_SIZE);
+		assertEquals(songCollectionSize, testSc.size());
 	}
 
 	/**
@@ -84,16 +66,16 @@ class AppTest {
 	void testAddSong() {
 		List<Song> testSc = sc.getSongs();
 		// Assert that Song Collection is equals to Song Collection Size : 4
-		assertEquals(testSc.size(), SONG_COLLECTION_SIZE);
+		assertEquals(songCollectionSize, testSc.size());
 		// Act
 		sc.addSong(s1);
 		// Assert that Song Collection is equals to Song Collection Size + 1 : 5
-		assertEquals(testSc.size(), SONG_COLLECTION_SIZE + 1);
+		assertEquals(songCollectionSize + 1, testSc.size());
 
-		sc_with_size_1.addSong(s1);
-		sc_with_size_1.addSong(s2);
-		sc_with_size_1.addSong(s3);
-		assertEquals(sc_with_size_1.getSongs().size(), 1);
+		scWithSize1.addSong(s1);
+		scWithSize1.addSong(s2);
+		scWithSize1.addSong(s3);
+		assertEquals(1, scWithSize1.getSongs().size());
 
 	}
 
@@ -118,10 +100,10 @@ class AppTest {
 	@Test
 	void testSortSongsBySongLength() {
 		List<Song> sortedSongByLengthList = sc.sortSongsBySongLength();
-		assertEquals(sortedSongByLengthList.get(0).getSongLength(), 3.59);
-		assertEquals(sortedSongByLengthList.get(1).getSongLength(), 3.18);
-		assertEquals(sortedSongByLengthList.get(2).getSongLength(), 3.14);
-		assertEquals(sortedSongByLengthList.get(3).getSongLength(), 2.3);
+		assertEquals(3.59, sortedSongByLengthList.get(0).getSongLength());
+		assertEquals(3.18, sortedSongByLengthList.get(1).getSongLength());
+		assertEquals(3.14, sortedSongByLengthList.get(2).getSongLength());
+		assertEquals(2.3, sortedSongByLengthList.get(3).getSongLength());
 
 	}
 
@@ -132,7 +114,7 @@ class AppTest {
 	@Test
 	void testFindSongsById() {
 		Song song = sc.findSongsById("004");
-		assertEquals(song.getArtiste(), "billie eilish");
+		assertEquals("billie eilish", song.getArtiste());
 		assertNull(sc.findSongsById("doesnt exist"));
 
 	}
@@ -144,12 +126,12 @@ class AppTest {
 	@Test
 	void testFindSongByTitle() {
 		Song song = sc.findSongByTitle("MONTERO");
-		assertEquals(song.getArtiste(), "Lil Nas");
+		assertEquals("Lil Nas", song.getArtiste());
 		assertNull(sc.findSongByTitle("doesnt exist"));
 
 	}
 	@Test
-	public void testFetchSongOfTheDay() {
+	void testFetchSongOfTheDay() {
 		/*
 		 * We will first mock the expected Song of the Day
 		 * This will act as a pre-determined result regardless of the actual Song of the day
@@ -183,7 +165,7 @@ class AppTest {
 	}
 	
 	@Test
-	public void testInvalidFetchSongOfTheDay() {
+	void testInvalidFetchSongOfTheDay() {
 		
 		SongCollection collection = spy(new SongCollection());
 		doReturn(null).when(collection).fetchSongJson();
@@ -195,7 +177,7 @@ class AppTest {
 	}
 	
 	@Test
-	public void testExceptionHandlingInFetchSongOfTheDay() {
+	void testExceptionHandlingInFetchSongOfTheDay() {
 		SongCollection collection = spy(new SongCollection());
 		doThrow(new RuntimeException("API failed")).when(collection).fetchSongJson();
 		
@@ -203,11 +185,11 @@ class AppTest {
 		Song result = collection.fetchSongOfTheDay();
 		
 		assertNull(result);
-		assertEquals(collection.getSongs().size(), 0);
+		assertEquals(0, collection.getSongs().size());
 	}
 	
 	@Test
-	public void testFetchSongOfTheDay_TaylorSwift_SetsInitialsAndAddsSong() {
+	void testFetchSongOfTheDay_TaylorSwift_SetsInitialsAndAddsSong() {
 	    String mockJson = """
 	        {
 	                "id": "010",
@@ -231,7 +213,7 @@ class AppTest {
 	}
 
 	@Test
-	public void testFetchSongOfTheDay_BrunoMars_SetsInitialsAndAddsSong() {
+	void testFetchSongOfTheDay_BrunoMars_SetsInitialsAndAddsSong() {
 	    String mockJson = """
 	        {
 	                "id": "020",
@@ -254,7 +236,7 @@ class AppTest {
 	}
 
 	@Test
-	public void testFetchSongOfTheDay_OtherArtiste_NotAddedToCollection() {
+	void testFetchSongOfTheDay_OtherArtiste_NotAddedToCollection() {
 	    String mockJson = """
 	        {
 	                "id": "030",
@@ -282,32 +264,30 @@ class AppTest {
 		LocalDateTime mockDate = LocalDateTime.of(2024, Month.JUNE, 18, 16, 30);
 		
 		//LocalDateTime is a static class, hence we need to use mockStatic here
-		MockedStatic<LocalDateTime> mocked = mockStatic(LocalDateTime.class);
-		
-		//I want to mock the now() function of the LocalDateTime class
-		//This means that later, when my program tries to run LocalDaterTime.now(),
-		//it will always give the mock date instead of today's actual date
-		mocked.when(LocalDateTime::now).thenReturn(mockDate);
-		
-		Song song = new Song("1", "Eric", "Test Song", 3.45);
-		SongCollection collection = new SongCollection();
-		collection.addSong(song);
-		
-		assertEquals(collection.getYearCreated(), "2024");
-		
-		mocked.close();
+		try (MockedStatic<LocalDateTime> mocked = mockStatic(LocalDateTime.class)) {
+			
+			//I want to mock the now() function of the LocalDateTime class
+			//This means that later, when my program tries to run LocalDaterTime.now(),
+			//it will always give the mock date instead of today's actual date
+			mocked.when(LocalDateTime::now).thenReturn(mockDate);
+			
+			Song song = new Song("1", "Eric", "Test Song", 3.45);
+			SongCollection collection = new SongCollection();
+			collection.addSong(song);
+			
+			assertEquals("2024", collection.getYearCreated());
+		}
 	}
 	
 	@Test
 	void testGetFullDateCreated() {
 		LocalDateTime mockDate = LocalDateTime.of(2025, Month.DECEMBER, 14, 16, 25);
-		MockedStatic<LocalDateTime> mocked = mockStatic(LocalDateTime.class);
-		mocked.when(LocalDateTime::now).thenReturn(mockDate);
-		
-		SongCollection collection = new SongCollection();
-		assertEquals(collection.getFullDateCreated(), "14/12/2025");
-		
-		mocked.close();
+		try (MockedStatic<LocalDateTime> mocked = mockStatic(LocalDateTime.class)) {
+			mocked.when(LocalDateTime::now).thenReturn(mockDate);
+			
+			SongCollection collection = new SongCollection();
+			assertEquals("14/12/2025", collection.getFullDateCreated());
+		}
 	}
 	
 	@Test
@@ -315,19 +295,16 @@ class AppTest {
 		LocalDateTime mockDate = LocalDateTime.of(2025, Month.DECEMBER, 14, 16, 25);
 		LocalDateTime otherMockDate = LocalDateTime.of(2025, Month.DECEMBER, 14, 16, 25);
 		
-		MockedStatic<LocalDateTime> mocked = mockStatic(LocalDateTime.class);
-		
-		mocked.when(LocalDateTime::now).thenReturn(mockDate);
-		SongCollection firstCollection = new SongCollection();
-		
-		mocked.when(LocalDateTime::now).thenReturn(otherMockDate);
-		SongCollection secondCollection = new SongCollection();
-		
-		String result = "My collection was created at the same time!";
-		assertEquals(firstCollection.compareCollection(secondCollection), result);
-		
-		mocked.close();
-		
+		try (MockedStatic<LocalDateTime> mocked = mockStatic(LocalDateTime.class)) {
+			mocked.when(LocalDateTime::now).thenReturn(mockDate);
+			SongCollection firstCollection = new SongCollection();
+			
+			mocked.when(LocalDateTime::now).thenReturn(otherMockDate);
+			SongCollection secondCollection = new SongCollection();
+			
+			String result = "My collection was created at the same time!";
+			assertEquals(result, firstCollection.compareCollection(secondCollection));
+		}
 	}
 	
 	@Test
@@ -335,17 +312,15 @@ class AppTest {
 	    LocalDateTime mockDate = LocalDateTime.of(2025, Month.DECEMBER, 12, 20, 30);
 	    LocalDateTime otherMockDate = LocalDateTime.of(2025, Month.DECEMBER, 14, 16, 25);
 
-	    MockedStatic<LocalDateTime> mocked = mockStatic(LocalDateTime.class);
+	    try (MockedStatic<LocalDateTime> mocked = mockStatic(LocalDateTime.class)) {
+	        mocked.when(LocalDateTime::now).thenReturn(mockDate);
+	        SongCollection firstCollection = new SongCollection();
 
-	    mocked.when(LocalDateTime::now).thenReturn(mockDate);
-	    SongCollection firstCollection = new SongCollection();
+	        mocked.when(LocalDateTime::now).thenReturn(otherMockDate);
+	        SongCollection secondCollection = new SongCollection();
 
-	    mocked.when(LocalDateTime::now).thenReturn(otherMockDate);
-	    SongCollection secondCollection = new SongCollection();
-
-	    String result = "My collection is older!";
-	    assertEquals(firstCollection.compareCollection(secondCollection), result);
-
-	    mocked.close();
+	        String result = "My collection is older!";
+	        assertEquals(result, firstCollection.compareCollection(secondCollection));
+	    }
 	}
 }
