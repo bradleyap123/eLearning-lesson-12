@@ -8,8 +8,7 @@
   <version>0.0.1-SNAPSHOT</version>
 
   <name>sonarqube_maven.eclipse</name>
-  <!-- FIXME change it to the project's website -->
-  <url>http://www.localhost:9000</url>
+  <url>https://github.com/bradleyap123/Elearning-Lesson-12</url>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
